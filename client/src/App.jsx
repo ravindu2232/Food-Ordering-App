@@ -11,6 +11,9 @@ import VerifyEmail from "./pages/verifyEmail/verifyEmail";
 import { Payment } from "./pages/home/payment";
 import BookingConfirmation from "./pages/home/bookingConfirmation";
 import RestaurantPage from "./pages/restaurantant/restaurantPage";
+import RestaurantRegister from "./pages/restaurant signup/resregister";
+import DriverRegister from "./pages/driver signup/drregister";
+import DriverPage from "./pages/driver/driverPage";
 
 
 function App() {
@@ -27,6 +30,10 @@ function App() {
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="restaurantC/*" element={<RestaurantPage/>}/>
+          <Route path="/restaurant-signup" element={<RestaurantRegister />} />
+          <Route path="/driver-signup" element={<DriverRegister/>}/>
+          <Route path="driver/*" element={<DriverPage/>}/>
+
           <Route
             path="/bookingconfirmation"
             element={<BookingConfirmation />}

@@ -1,3 +1,4 @@
+import { CgProfile } from "react-icons/cg"; 
 import { MdOutlinePayments, MdRateReview } from "react-icons/md";
 import { BsGraphDown } from "react-icons/bs";
 import { CiSpeaker, CiBookmarkCheck, CiUser } from "react-icons/ci";
@@ -14,6 +15,7 @@ import { AdminInquiryPage } from "./adminInquirypage";
 import AdminPackagePage from "./adminpakage";
 
 import { AdminPayment } from "./adminPayment";
+import { Profile } from "./profile";
 
 export default function AdminPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -71,6 +73,12 @@ export default function AdminPage() {
                 icon: <MdOutlinePayments />,
                 label: "Payment",
               },
+
+              {
+                to: "/admin/profile",
+                icon: <CgProfile />,
+                label: "Profile",
+              },
             ].map(({ to, icon, label }) => (
               <Link
                 key={to}
@@ -106,6 +114,7 @@ export default function AdminPage() {
           <Route path="/review" element={<AdminReviewPage />} />
           <Route path="/inquiry" element={<AdminInquiryPage />} />
           <Route path="/package" element={<AdminPackagePage />} />
+          <Route path="/profile" element={<Profile />} />
           
           <Route path="/payment" element={<AdminPayment />} />
         </Routes>

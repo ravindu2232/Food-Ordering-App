@@ -11,7 +11,7 @@ export default function Register() {
   const [lastName, setLastName] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState("https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg");
   const role = "customer"; // Hidden and fixed
   const fileInputRef = useRef();
   const navigate = useNavigate();
@@ -33,6 +33,11 @@ export default function Register() {
   const handleOnSubmit = async (e) => {
     e.preventDefault();
 
+    if(image == "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg"){
+      toast.success("Please upload profile picture")
+      return
+    }
+
     try {
       await axios.post(`http://localhost:3000/api/v1/users`, {
         email,
@@ -44,12 +49,14 @@ export default function Register() {
         image,
         role, // Still included in payload
       });
-
-      toast.success("Registration successful!");
+<s></s>
+      toast.success("Registration Successfully")
+      
+      
       navigate("/login");
     } catch (err) {
       console.error(err);
-      toast.error(err?.response?.data?.error || "An error occurred");
+      toast.error(err?.response?.data?.error || "Email Already Added");
     }
   };
 
@@ -67,7 +74,7 @@ export default function Register() {
             <img
               src={image || "https://via.placeholder.com/100?text=Upload"}
               alt="Profile"
-              className="w-24 h-24 object-cover rounded-full border-2 border-white"
+              className="w-24 h-24 ml-6 object-cover rounded-full border-2 border-white"
             />
             <label className="text-white text-sm mt-2 cursor-pointer">
               Click to upload image
@@ -78,49 +85,57 @@ export default function Register() {
             accept="image/*"
             ref={fileInputRef}
             onChange={handleImageUpload}
-            className="hidden"
+            className="hidden "
           />
 
           {/* Form Fields */}
           <input
+            required
             type="text"
             placeholder="First Name"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
-            onChange={(e) => setFirstName(e.target.value)}
+            className=" placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
+            onChange={(e) => setFirstName(e.target.value.replace(/[^a-zA-Z\s]/g, ""))}
             value={firstName}
           />
           <input
+          required
             type="text"
             placeholder="Last Name"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
-            onChange={(e) => setLastName(e.target.value)}
+            className="placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
+            onChange={(e) => setLastName(e.target.value.replace(/[^a-zA-Z\s]/g, ""))}
             value={lastName}
           />
           <input
+          required
             type="email"
             placeholder="Email"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
+            className="placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
             onChange={(e) => setEmail(e.target.value)}
             value={email}
           />
           <input
-            type="password"
-            placeholder="Password"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
-            onChange={(e) => setPassword(e.target.value)}
-            value={password}
+          required
+          type="password"
+          placeholder="Password"
+          className="placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
+          onChange={(e) => setPassword(e.target.value)}
+          value={password}
+          pattern="^(?=.*[A-Z])(?=.*[\W_]).{8,}$"
+          title="Password must be at least 8 characters long and include at least one uppercase letter and one symbol."
           />
           <input
+          required
             type="text"
             placeholder="Address"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
+            className="placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-3"
             onChange={(e) => setAddress(e.target.value)}
             value={address}
           />
           <input
-            type="text"
+          required
+            type="number"
             placeholder="Phone"
-            className="w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-4"
+            className="placeholder:text-white w-[300px] h-[40px] bg-transparent border-b-2 border-white text-xl text-white outline-none mb-4"
             onChange={(e) => setPhone(e.target.value)}
             value={phone}
           />
